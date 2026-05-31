@@ -1,0 +1,16 @@
+---
+name: "MetadataProvider"
+guid: "0a4f808d-8f9e-4c47-8c91-3da3b1c8c7a2"
+version: "0.1.0.0"
+targetAbi: "10.10.0.0"
+framework: "net8.0"
+overview: "Multi-source metadata provider for Jellyfin."
+description: >
+  MetadataProvider fetches movie, series and collection metadata through an
+  aggregator abstraction. TMDB API v3 and OMDb API are included source implementations.
+category: "Metadata"
+owner: "local"
+artifacts:
+  - "Jellyfin.Plugin.MetadataProvider.dll"
+changelog: >
+  Initial development build with TMDB provider, aggregator, Jellyfin providers and tests.

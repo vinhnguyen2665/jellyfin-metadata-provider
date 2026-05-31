@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "1e4a911c-2e53-4fed-8e25-37992cd3182d",
+    "name": "Metadata Provider",
+    "description": "Download subtitles from various sites.",
+    "overview": "Download subtitles for your media",
+    "owner": "zero9vn",
+    "category": "Metadata",
+    "imageUrl": "https://raw.githubusercontent.com/vinhnguyen2665/jellyfin-metadata-provider/master/icon.png",
+    "versions": [
+      {
+        "version": "0.0.1",
+        "changelog": "Init",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/vinhnguyen2665/jellyfin-metadata-provider/releases/download/jellyfin_10.11.zip",
+        "checksum": "476c6d4751b86faf318f33ea68a368e3",
+        "timestamp": "2026-04-26T07:21:31Z"
+      }
+    ]
+  }
+]

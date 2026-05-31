@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MetadataProvider</title>
+</head>
+<body>
+    <div id="MetadataProviderConfigPage" data-role="page" class="page type-interior pluginConfigurationPage">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="MetadataProviderConfigForm">
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label>
+                            <input is="emby-checkbox" type="checkbox" id="isEnabled" />
+                            <span>Enable MetadataProvider</span>
+                        </label>
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="password" id="tmdbBearerToken" label="TMDB Bearer Token" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="password" id="omdbApiKey" label="OMDb API Key" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="language" label="Language" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="text" id="country" label="Country / Region" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" min="15" max="30" id="httpTimeoutSeconds" label="HTTP Timeout Seconds" />
+                    </div>
+                    <div class="inputContainer">
+                        <input is="emby-input" type="number" min="1" id="cacheMinutes" label="Cache Minutes" />
+                    </div>
+                    <button is="emby-button" type="submit" class="raised button-submit block">
+                        <span>Save</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <script type="text/javascript">
+            var MetadataProviderConfig = {
+                pluginUniqueId: '0a4f808d-8f9e-4c47-8c91-3da3b1c8c7a2'
+            };
+
+            document.querySelector('#MetadataProviderConfigPage').addEventListener('pageshow', function () {
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(MetadataProviderConfig.pluginUniqueId).then(function (config) {
+                    document.querySelector('#isEnabled').checked = config.IsEnabled;
+                    document.querySelector('#tmdbBearerToken').value = config.TmdbBearerToken || '';
+                    document.querySelector('#omdbApiKey').value = config.OmdbApiKey || '';
+                    document.querySelector('#language').value = config.Language || 'vi-VN';
+                    document.querySelector('#country').value = config.Country || 'VN';
+                    document.querySelector('#httpTimeoutSeconds').value = config.HttpTimeoutSeconds || 20;
+                    document.querySelector('#cacheMinutes').value = config.CacheMinutes || 60;
+                    Dashboard.hideLoadingMsg();
+                });
+            });
+
+            document.querySelector('#MetadataProviderConfigForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                ApiClient.getPluginConfiguration(MetadataProviderConfig.pluginUniqueId).then(function (config) {
+                    config.IsEnabled = document.querySelector('#isEnabled').checked;
+                    config.TmdbBearerToken = document.querySelector('#tmdbBearerToken').value;
+                    config.OmdbApiKey = document.querySelector('#omdbApiKey').value;
+                    config.Language = document.querySelector('#language').value || 'vi-VN';
+                    config.Country = document.querySelector('#country').value || 'VN';
+                    config.HttpTimeoutSeconds = Number(document.querySelector('#httpTimeoutSeconds').value || 20);
+                    config.CacheMinutes = Number(document.querySelector('#cacheMinutes').value || 60);
+                    ApiClient.updatePluginConfiguration(MetadataProviderConfig.pluginUniqueId, config).then(Dashboard.processPluginConfigurationUpdateResult);
+                });
+                return false;
+            });
+        </script>
+    </div>
+</body>
+</html>
